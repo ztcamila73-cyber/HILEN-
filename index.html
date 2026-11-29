@@ -12407,5 +12407,36 @@ function schedule(){if(!raf)raf=requestAnimationFrame(position);}
 const observer=new MutationObserver(()=>{sync();schedule()});sections.forEach(s=>observer.observe(s,{attributes:true,attributeFilter:['class']}));observer.observe(app,{attributes:true,attributeFilter:['class']});observer.observe(document.body,{attributes:true,attributeFilter:['class']});
 window.addEventListener('resize',schedule);if(window.ResizeObserver){const ro=new ResizeObserver(schedule);ro.observe(main);const side=document.getElementById('side');if(side)ro.observe(side);}sync();position();
 })();
-</script></body>
+</script><style id="hilen-calendar-touch-size">
+/* Larger, readable calendars without changing date values or the section zoom. */
+#hilenGlobalDatePicker,.hilen-daily-calendar-popup,.hm-calendar-popup,#newSale #hilenSaleCalendar{
+ box-sizing:border-box!important;width:min(430px,calc(100vw - 16px))!important;max-width:calc(100vw - 16px)!important;
+ padding:18px!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;
+}
+#hilenGlobalDatePicker .hilen-global-date-bar,.hilen-daily-calendar-popup .hilen-daily-calendar-header,.hm-calendar-popup .hm-calendar-bar,#newSale #hilenSaleCalendar .hilen-sale-cal-bar{
+ grid-template-columns:44px minmax(0,1fr) 88px 44px!important;gap:6px!important;margin-bottom:14px!important;
+}
+#hilenGlobalDatePicker .hilen-global-date-bar button,.hilen-daily-calendar-popup .hilen-daily-calendar-header button,.hm-calendar-popup .hm-calendar-bar button,#newSale #hilenSaleCalendar .hilen-sale-cal-bar button{
+ width:44px!important;height:46px!important;min-height:44px!important;font-size:26px!important;
+}
+#hilenGlobalDatePicker select,.hilen-daily-calendar-popup select,.hm-calendar-popup select,#newSale #hilenSaleCalendar select{
+ min-height:46px!important;font-size:16px!important;padding:6px!important;
+}
+#hilenGlobalDatePicker .hilen-global-date-days-head span,.hilen-daily-calendar-popup .hilen-daily-calendar-week span,.hm-calendar-popup .hm-calendar-week span,#newSale #hilenSaleCalendar .hilen-sale-cal-week{
+ font-size:14px!important;font-weight:750!important;
+}
+#hilenGlobalDatePicker .hilen-global-date-days button,.hilen-daily-calendar-popup .hilen-daily-calendar-days button,.hm-calendar-popup .hm-calendar-days button,#newSale #hilenSaleCalendar .hilen-sale-cal-grid button{
+ height:48px!important;min-height:48px!important;width:100%!important;font-size:18px!important;font-weight:600!important;padding:0!important;touch-action:manipulation;
+}
+#hilenGlobalDatePicker .hilen-global-date-days,.hilen-daily-calendar-popup .hilen-daily-calendar-days,.hm-calendar-popup .hm-calendar-days,#newSale #hilenSaleCalendar .hilen-sale-cal-grid{gap:4px!important}
+#hilenGlobalDatePicker .hilen-global-date-actions button,.hilen-daily-calendar-popup .hilen-daily-calendar-footer button,.hm-calendar-popup .hm-calendar-footer button,#newSale #hilenSaleCalendar .hilen-sale-cal-footer button{
+ min-height:44px!important;font-size:15px!important;padding:8px!important;touch-action:manipulation;
+}
+@media(max-width:420px){
+ #hilenGlobalDatePicker,.hilen-daily-calendar-popup,.hm-calendar-popup,#newSale #hilenSaleCalendar{padding:10px!important}
+ #hilenGlobalDatePicker .hilen-global-date-bar,.hilen-daily-calendar-popup .hilen-daily-calendar-header,.hm-calendar-popup .hm-calendar-bar,#newSale #hilenSaleCalendar .hilen-sale-cal-bar{grid-template-columns:36px minmax(0,1fr) 72px 36px!important;gap:4px!important}
+ #hilenGlobalDatePicker .hilen-global-date-bar button,.hilen-daily-calendar-popup .hilen-daily-calendar-header button,.hm-calendar-popup .hm-calendar-bar button,#newSale #hilenSaleCalendar .hilen-sale-cal-bar button{width:36px!important}
+}
+</style>
+</body>
 </html>
