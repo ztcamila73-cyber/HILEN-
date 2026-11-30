@@ -12403,7 +12403,7 @@ bar.addEventListener('click',e=>{const btn=e.target.closest('button[data-step]')
 const app=document.getElementById('app'),main=app?.querySelector('.main'),reserve=bar.closest('.hsz-reserve');
 if(!main||!app||!reserve)return;
 let raf=0;
-function position(){raf=0;const visible=!app.classList.contains('hidden')&&!!active();reserve.hidden=!visible;if(!visible)return;const bounds=main.getBoundingClientRect();reserve.style.left=Math.max(0,bounds.left)+'px';reserve.style.right=Math.max(0,window.innerWidth-bounds.right)+'px';}
+function position(){raf=0;const visible=!app.classList.contains('hidden')&&!!active();reserve.hidden=!visible;if(!visible)return;const side=document.getElementById('side'),bounds=side?.getBoundingClientRect(),style=side?getComputedStyle(side):null;const left=window.innerWidth>=768&&bounds&&style?.visibility!=='hidden'&&style?.display!=='none'?Math.max(0,Math.min(window.innerWidth,bounds.right)):0;document.documentElement.style.setProperty('--hilen-main-left',left+'px');reserve.style.left=left+'px';reserve.style.right='0px';}
 function schedule(){if(!raf)raf=requestAnimationFrame(position);}
 const observer=new MutationObserver(()=>{sync();schedule()});sections.forEach(s=>observer.observe(s,{attributes:true,attributeFilter:['class']}));observer.observe(app,{attributes:true,attributeFilter:['class']});observer.observe(document.body,{attributes:true,attributeFilter:['class']});
 window.addEventListener('resize',schedule);if(window.ResizeObserver){const ro=new ResizeObserver(schedule);ro.observe(main);const side=document.getElementById('side');if(side)ro.observe(side);}sync();position();
@@ -12555,6 +12555,18 @@ window.addEventListener('resize',schedule);if(window.ResizeObserver){const ro=ne
 #customerPurchaseContent:has(.hlx-reference-marker)>.table-wrap>.customer-purchase-table>thead{display:table-header-group!important;background:linear-gradient(#604415,#22190d)!important}
 #customerPurchaseContent:has(.hlx-reference-marker)>.table-wrap>.customer-purchase-table>thead>tr{display:table-row!important;background:linear-gradient(#604415,#22190d)!important}
 #customerPurchaseContent:has(.hlx-reference-marker)>.table-wrap>.customer-purchase-table>thead>tr>th{display:table-cell!important;background:linear-gradient(#604415,#22190d)!important;color:#fff!important}
+</style>
+<style id="hilen-full-width-layout-final">
+@media screen {
+html:has(body > #app.app:not(.hidden)),body:has(> #app.app:not(.hidden)){width:100%!important;max-width:none!important;height:100%!important;overflow:hidden!important}
+body > #app.app:not(.hidden){position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;overflow:hidden!important;transform:none!important;filter:none!important;perspective:none!important}
+html body > #app.app:not(.hidden) > main.main,html body.hilen-side-collapsed > #app.app:not(.hidden) > main.main,html body:not(.hilen-side-collapsed) > #app.app:not(.hidden) > main.main{position:absolute!important;inset:var(--hilen-zoom-dock-height,62px) 0 0 var(--hilen-main-left,0px)!important;width:auto!important;max-width:none!important;min-width:0!important;height:auto!important;max-height:none!important;margin:0!important;box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-gutter:auto!important}
+html body > .hsz-reserve{position:fixed!important;left:var(--hilen-main-left,0px)!important;right:0!important;width:auto!important;max-width:none!important}
+html body #app.app:not(.hidden) > main.main > section.section.active[data-hilen-section-scale]{width:calc(100% / var(--hilen-section-scale,1))!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;margin-inline:0!important}
+html body #app.app:not(.hidden) > main.main > section.section.active:not([data-hilen-section-scale]){width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
+#dailyActivity .hdaily-zoom-bar,#dailyActivity #hd2026ZoomSlot{display:none!important}
+#dailyActivity #hilenDailyEvents .hdaily-ref-table{zoom:1!important}
+}
 </style>
 </body>
 </html>
