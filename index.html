@@ -12544,5 +12544,17 @@ window.addEventListener('resize',schedule);if(window.ResizeObserver){const ro=ne
 #customerPurchaseContent:has(.hlx-payment) .customer-purchase-table td:nth-child(2):not([colspan]){background:linear-gradient(120deg,#fff2d3,#ffe1a0)!important}
 @media(max-width:620px){#customerPurchaseContent:has(.hlx-payment) .customer-purchase-table{min-width:440px!important}}
 </style>
+<style id="hilen-modal-close-and-table-gutter-fix">
+/* The generic modal renders a pseudo-element X in addition to its text. */
+#modal .modal-card:has(.hlx-edit-marker)>.close{position:absolute!important;top:17px!important;right:20px!important;z-index:10!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;box-sizing:border-box!important;padding:0!important;margin:0!important;display:grid!important;place-items:center!important;border-radius:50%!important;font-size:0!important;line-height:1!important;overflow:hidden!important}
+#modal .modal-card:has(.hlx-edit-marker)>.close::before{content:""!important;display:block!important;width:20px!important;height:20px!important;background:linear-gradient(45deg,transparent 45%,#18120c 45%,#18120c 55%,transparent 55%),linear-gradient(-45deg,transparent 45%,#18120c 45%,#18120c 55%,transparent 55%)!important}
+#modal .modal-card:has(.hlx-edit-marker)>.close::after{content:none!important;display:none!important}
+/* Remove the reserved vertical scrollbar gutter, which left a blank stripe. */
+#customerPurchaseContent:has(.hlx-reference-marker)>.table-wrap{scrollbar-gutter:auto!important;overflow-x:auto!important;overflow-y:hidden!important;padding:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;border-radius:17px!important}
+#customerPurchaseContent:has(.hlx-reference-marker)>.table-wrap>.customer-purchase-table{display:table!important;width:100%!important;margin:0!important;border:0!important;border-spacing:0!important}
+#customerPurchaseContent:has(.hlx-reference-marker)>.table-wrap>.customer-purchase-table>thead{display:table-header-group!important;background:linear-gradient(#604415,#22190d)!important}
+#customerPurchaseContent:has(.hlx-reference-marker)>.table-wrap>.customer-purchase-table>thead>tr{display:table-row!important;background:linear-gradient(#604415,#22190d)!important}
+#customerPurchaseContent:has(.hlx-reference-marker)>.table-wrap>.customer-purchase-table>thead>tr>th{display:table-cell!important;background:linear-gradient(#604415,#22190d)!important;color:#fff!important}
+</style>
 </body>
 </html>
