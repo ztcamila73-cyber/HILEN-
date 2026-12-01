@@ -12398,12 +12398,12 @@ try{const saved=JSON.parse(localStorage.getItem(key)||'{}');sections.forEach(s=>
 // Conservar el tamaño elegido en el antiguo zoom de Registrar venta, si no hay uno nuevo.
 try{if(levels.newSale===undefined){const old=Number(localStorage.getItem('HILEN_NEW_SALE_ZOOM_V1'));if(Number.isFinite(old)&&old>=80&&old<=140){levels.newSale=old;localStorage.setItem(key,JSON.stringify(levels));}}}catch(_){}
 function active(){return sections.find(s=>s.classList.contains('active'));}
-function sync(){const s=active();if(!s)return;const n=levels[s.id]||100;sections.forEach(el=>{if(el===s){el.dataset.hilenSectionScale='true';el.style.setProperty('--hilen-section-scale',String(n/100));}else if(el.hasAttribute('data-hilen-section-scale')){el.removeAttribute('data-hilen-section-scale');el.style.removeProperty('--hilen-section-scale');}});bar.querySelector('output').textContent=n+' %';bar.querySelector('[data-step="-10"]').disabled=n<=80;bar.querySelector('[data-step="10"]').disabled=n>=150;}
+function sync(){const s=active();if(!s)return;const n=levels[s.id]||100;sections.forEach(el=>{if(el===s){el.dataset.hilenSectionScale='true';el.style.setProperty('--hilen-section-scale',String(n/100));}else if(el.hasAttribute('data-hilen-section-scale')){el.removeAttribute('data-hilen-section-scale');el.style.removeProperty('--hilen-section-scale');}});bar.querySelector('output').textContent=n+' %';bar.querySelector('[data-step="-10"]').disabled=n<=80;bar.querySelector('[data-step="10"]').disabled=n>=150;schedule();}
 bar.addEventListener('click',e=>{const btn=e.target.closest('button[data-step]'),s=active();if(!btn||!s)return;const step=Number(btn.dataset.step);levels[s.id]=step===0?100:Math.min(150,Math.max(80,(levels[s.id]||100)+step));try{localStorage.setItem(key,JSON.stringify(levels));}catch(_){}sync();});
 const app=document.getElementById('app'),main=app?.querySelector('.main'),reserve=bar.closest('.hsz-reserve');
 if(!main||!app||!reserve)return;
 let raf=0;
-function position(){raf=0;const visible=!app.classList.contains('hidden')&&!!active();reserve.hidden=!visible;if(!visible)return;const side=document.getElementById('side'),bounds=side?.getBoundingClientRect(),style=side?getComputedStyle(side):null;const left=window.innerWidth>=768&&bounds&&style?.visibility!=='hidden'&&style?.display!=='none'?Math.max(0,Math.min(window.innerWidth,bounds.right)):0;document.documentElement.style.setProperty('--hilen-main-left',left+'px');reserve.style.left=left+'px';reserve.style.right='0px';}
+function position(){raf=0;const visible=!app.classList.contains('hidden')&&!!active();reserve.hidden=!visible;if(!visible)return;const side=document.getElementById('side'),bounds=side?.getBoundingClientRect(),style=side?getComputedStyle(side):null;const left=window.innerWidth>=768&&bounds&&style?.visibility!=='hidden'&&style?.display!=='none'?Math.max(0,Math.min(window.innerWidth,bounds.right)):0;document.documentElement.style.setProperty('--hilen-main-left',left+'px');reserve.style.left=left+'px';reserve.style.right='0px';const section=active(),scale=(levels[section.id]||100)/100,cs=getComputedStyle(main),available=Math.max(1,main.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0));section.style.setProperty('--hilen-effective-width',available/scale+'px');}
 function schedule(){if(!raf)raf=requestAnimationFrame(position);}
 const observer=new MutationObserver(()=>{sync();schedule()});sections.forEach(s=>observer.observe(s,{attributes:true,attributeFilter:['class']}));observer.observe(app,{attributes:true,attributeFilter:['class']});observer.observe(document.body,{attributes:true,attributeFilter:['class']});
 window.addEventListener('resize',schedule);if(window.ResizeObserver){const ro=new ResizeObserver(schedule);ro.observe(main);const side=document.getElementById('side');if(side)ro.observe(side);}sync();position();
@@ -12562,7 +12562,7 @@ html:has(body > #app.app:not(.hidden)),body:has(> #app.app:not(.hidden)){width:1
 body > #app.app:not(.hidden){position:fixed!important;inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;overflow:hidden!important;transform:none!important;filter:none!important;perspective:none!important}
 html body > #app.app:not(.hidden) > main.main,html body.hilen-side-collapsed > #app.app:not(.hidden) > main.main,html body:not(.hilen-side-collapsed) > #app.app:not(.hidden) > main.main{position:absolute!important;inset:var(--hilen-zoom-dock-height,62px) 0 0 var(--hilen-main-left,0px)!important;width:auto!important;max-width:none!important;min-width:0!important;height:auto!important;max-height:none!important;margin:0!important;box-sizing:border-box!important;overflow-y:auto!important;overflow-x:hidden!important;scrollbar-gutter:auto!important}
 html body > .hsz-reserve{position:fixed!important;left:var(--hilen-main-left,0px)!important;right:0!important;width:auto!important;max-width:none!important}
-html body #app.app:not(.hidden) > main.main > section.section.active[data-hilen-section-scale]{width:calc(100% / var(--hilen-section-scale,1))!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;margin-inline:0!important}
+html body #app.app:not(.hidden) > main.main > section.section.active[data-hilen-section-scale]{width:auto!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;margin-inline:0!important}
 html body #app.app:not(.hidden) > main.main > section.section.active:not([data-hilen-section-scale]){width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important}
 #dailyActivity .hdaily-zoom-bar,#dailyActivity #hd2026ZoomSlot{display:none!important}
 #dailyActivity #hilenDailyEvents .hdaily-ref-table{zoom:1!important}
@@ -12594,6 +12594,25 @@ html body #app.app:not(.hidden) > main.main > section.section.active:not([data-h
 #modalContent:has(.hp-ref-detail) .action-group .primary{background:linear-gradient(#594013,#17110a)!important;color:#fff!important;border:2px solid #e8b64c!important}
 @media(max-width:950px){#modalContent:has(.hp-ref-detail) .statement-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){#modalContent:has(.hp-ref-detail) .statement-grid{grid-template-columns:1fr}#modalContent:has(.hp-ref-edit) .hp-ref-pill{font-size:15px!important}}
+</style>
+<style id="hilen-responsive-zoom-width-v3">
+@media screen{
+html body #app.app:not(.hidden)>main.main{overflow-x:auto!important;overflow-y:auto!important;scrollbar-gutter:auto!important}
+html body #app.app:not(.hidden)>main.main>section.section.active[data-hilen-section-scale]{width:var(--hilen-effective-width,auto)!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;container-type:inline-size!important;container-name:hilen-reading}
+html body #app.app:not(.hidden)>main.main>section.section.active> :is(div,article,section,header):not(.hidden):not([role="dialog"]):not([class*="modal"]):not([class*="overlay"]){max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+html body #app.app:not(.hidden)>main.main>section.section.active> :is(.card,.grid,.stats,.home-dashboard-grid,.hd2026-kpis,.hd2026-sales,.hd2026-cash,.hd2026-ledger,.ha2-columns,.ha2-stats,.hcfg-two,.hilen-sales-kpis){width:100%!important;max-width:none!important;margin-inline:0!important}
+@container hilen-reading (max-width:1000px){
+#obligations .ha2-columns,#home .home-dashboard-grid,.cash-main-reference,.payments-layout-pro,.sale-layout-pro,.history-two,.inventory-two,#settings .hcfg-two{grid-template-columns:minmax(0,1fr)!important}
+#newSale .sale-layout-pro{grid-template-areas:"data" "client" "details" "products" "total"!important}
+#obligations .ha2-form-panel{grid-column:1/-1!important}
+#dailyActivity .hd2026-kpis,#day .hilen-sales-kpis,#settings .hcfg-services,.client-kpis-pro,.home-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#dailyActivity .hd2026-sales-content{grid-template-columns:minmax(0,1fr)!important}
+#day .hilen-sales-kpi-total{grid-column:1/-1!important}
+}
+@container hilen-reading (max-width:540px){
+#dailyActivity .hd2026-kpis,#day .hilen-sales-kpis,#settings .hcfg-services,#settings .hcfg-manual-pair,.client-kpis-pro,.home-kpis,.form-grid,.sale-two-fields,.sale-client-grid,.payment-form-fields{grid-template-columns:minmax(0,1fr)!important}
+}
+}
 </style>
 </body>
 </html>
