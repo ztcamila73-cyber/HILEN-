@@ -90,10 +90,18 @@ function hilen_estadoFirebase(cfg) {
   }
   var state = JSON.parse(response.getContentText());
   if (!state || typeof state !== 'object' || Array.isArray(state) || state.ready!==true || state.schema!==1 ||
-      !Array.isArray(state.encargos) || !Array.isArray(state.obligations)) {
+      !hilen_feedListValid_(state.encargos,state.encargoCount) || !hilen_feedListValid_(state.obligations,state.obligationCount)) {
     throw Error('El resumen privado del calendario todavía no se ha publicado correctamente desde HILEN. No se modificaron eventos.');
   }
+  state.encargos=hilen_lista(state.encargos);
+  state.obligations=hilen_lista(state.obligations);
   return state;
+}
+function hilen_feedListValid_(raw,count){
+  if(Array.isArray(raw))return count===undefined||count===null||count===raw.filter(Boolean).length;
+  if(raw===undefined||raw===null)return count===0;
+  if(typeof raw==='object'&&Number.isInteger(count))return Object.keys(raw).length===count;
+  return false;
 }
 
 function hilen_lista(raw) {
