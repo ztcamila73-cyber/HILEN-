@@ -6841,7 +6841,7 @@ body > #app.app:not(.hidden) > .main,body.hilen-side-collapsed > #app.app:not(.h
     </div>
     <div class="hcal-service" role="status" aria-live="polite"><span class="hcal-sync-label">Estado de sincronización</span><strong id="hcalService" data-sync="pending">Por confirmar</strong><p id="hilenSettingsCalendarStatus">Todavía no se ha recibido un informe verificable.</p></div>
     <div class="hrs-sync-actions">
-      <button type="button" class="hrs-sync-outline" id="hilenSettingsCalendarVerify" onclick="hcalVerifyStatus()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 8a7 7 0 0 1 12-2l2 6M4 12l2 6a7 7 0 0 0 12-2"/></svg> <span id="hcalVerifyLabel">Verificar estado de conexión</span></button>
+      <button type="button" class="primary" id="hilenSettingsCalendarVerify" onclick="hcalVerifyStatus()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 8a7 7 0 0 1 12-2l2 6M4 12l2 6a7 7 0 0 0 12-2"/></svg> <span id="hcalVerifyLabel">Verificar estado de conexión</span></button>
       <button type="button" class="hcfg-popup-link" onclick="hcfgOpenDetails('calendar')"><span aria-hidden="true">ⓘ</span> Detalles de conexión<span aria-hidden="true">›</span></button><div id="hcalVerifyResult" role="status" aria-live="polite" hidden class="hcfg-stored-feedback"></div>
     </div>
    </div>
@@ -12827,6 +12827,9 @@ html body #app.app:not(.hidden)>main.main>section.section.active> :is(.card,.gri
 #settings.hcfg #hilenSettingsCalendarCard #hcalService[data-sync="ok"]{color:#176c39!important;background:#d9f7dd!important}
 #settings.hcfg #hilenSettingsCalendarCard #hcalService[data-sync="error"]{color:#a52b2b!important;background:#ffe4e4!important}
 #settings.hcfg #hilenSettingsCalendarCard #hcalService{display:inline-block!important;padding:4px 8px!important;border-radius:999px!important}
+</style>
+<style id="hilen-calendar-verify-button-match">
+#settings.hcfg #hilenSettingsCalendarVerify{width:100%!important;border-radius:999px!important;min-height:29px!important;padding:4px 8px!important;font-size:11px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important}
 </style>
 </body>
 </html>
