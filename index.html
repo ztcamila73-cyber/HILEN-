@@ -8234,7 +8234,19 @@ async function hcfgRunDiagnosis(){
  hcfgDiagnosisRunning=true;
  try{await hilenDiagnoseFirebase()}catch(e){if($('hcfgDiagnosisResult'))$('hcfgDiagnosisResult').textContent='No se pudo completar el diagnóstico. Revisa la conexión e intenta nuevamente.'}finally{hcfgDiagnosisRunning=false}
 }
-function hcfgServiceDetails(btn){const key=btn.dataset.service,id=key==='Firebase'?'hilenFirebaseVerifiedStatus':key==='Google Sheets'?'googleSheetsStatus':'googleDriveStatus';$('modalContent').innerHTML='<h2>'+esc(key)+'</h2><p>'+esc($(id)?.textContent||'Sin confirmación disponible.')+'</p><div class="action-group"><button class="secondary" onclick="closeModal()">Cerrar</button></div>';$('modal').classList.remove('hidden')}
+function hcfgServiceDetails(btn){
+ const key=btn.dataset.service;
+ const info={
+ 'Firebase':{title:'Firebase — Base de datos principal',mode:'Guardado automático',id:'hilenFirebaseVerifiedStatus',time:'hcfgFirebaseTime',items:['Guarda las ventas, clientes, abonos y demás registros.','Programa la sincronización 0,4 segundos después de guardar un cambio.','Permite mantener actualizados el ordenador y la tablet.','Si pierdes Internet, conserva los cambios localmente e intenta sincronizarlos al recuperar la conexión.'],note:'Si hay un conflicto de sincronización, resuelve las diferencias antes de continuar.'},
+ 'Google Drive':{title:'Google Drive — Copia de seguridad',mode:'Respaldo automático condicionado',id:'googleDriveStatus',time:'hcfgDriveTime',items:['Programa una copia 90 segundos después de la última modificación.','Actualiza el archivo del respaldo más reciente.','Crea y actualiza una copia diaria en formato JSON.','Conserva hasta 30 copias diarias para recuperación.'],note:'Requiere HILEN abierto, conexión a Internet y autorización vigente de Google. Si la autorización vence, utiliza Respaldar ahora o vuelve a autorizar el servicio.'},
+ 'Google Sheets':{title:'Google Sheets — Información organizada',mode:'Actualización automática condicionada',id:'googleSheetsStatus',time:'hcfgSheetsTime',items:['Programa una actualización 45 segundos después de la última modificación.','Organiza la información del negocio en tablas.','Actualiza los datos sin duplicarlos.','Refleja los cambios más recientes cuando la conexión y autorización están activas.'],note:'Requiere HILEN abierto, conexión a Internet y autorización vigente de Google. Si hay cambios pendientes, puedes actualizarlos manualmente.'}
+ }[key];
+ if(!info)return;
+ const status=$(info.id)?.textContent?.trim()||'Sin confirmación disponible.';
+ const stamp=$(info.time)?.textContent?.trim()||'Sin confirmar';
+ $('modalContent').innerHTML='<div class="hcfg-cal-dialog hcfg-service-explainer" role="dialog" aria-modal="true" aria-labelledby="hcfgServiceInfoTitle"><header><span class="hcfg-service-explainer-logo">'+hcfgServiceLogo(key)+'</span><div class="hcfg-service-explainer-title"><h2 id="hcfgServiceInfoTitle">'+esc(info.title)+'</h2><p>Cómo se protegen tus datos en HILEN</p></div><button type="button" class="hcfg-cal-close" aria-label="Cerrar información" onclick="closeModal()">×</button></header><div class="hcfg-service-explainer-mode"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/><path d="m9 12 2 2 4-4"/></svg><strong>'+esc(info.mode)+'</strong></div><ul class="hcfg-service-explainer-list">'+info.items.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><div class="hcfg-service-explainer-note"><strong>Importante</strong><p>'+esc(info.note)+'</p></div><div class="hcfg-service-explainer-status"><strong>Estado actual</strong><p>'+esc(status)+'</p><small>Última sincronización: '+esc(stamp)+'</small></div><footer><button type="button" class="primary" onclick="closeModal()">Entendido</button></footer></div>';
+ $('modal').classList.remove('hidden');$('modalContent').querySelector('.hcfg-cal-close')?.focus();
+}
 function hcfgCloseInfo(){const p=$('hcfgCalendarInfo');if(p)p.hidden=true;document.querySelector('#settings .hcfg-info')?.setAttribute('aria-expanded','false')}
 function hcfgToggleInfo(btn){const p=$('hcfgCalendarInfo');if(!p)return;const open=p.hidden;p.hidden=!open;btn.setAttribute('aria-expanded',String(open))}
 document.addEventListener('click',e=>{if(!e.target.closest('#hcfgCalendarInfo, #settings .hcfg-info'))hcfgCloseInfo()});
@@ -12705,6 +12717,21 @@ html body #app.app:not(.hidden)>main.main>section.section.active> :is(.card,.gri
 .hilen-cut-alert-actions span{font-size:13px;color:#666}
 .hilen-cut-alert-actions button{background:#176344;color:white;border:1px solid #176344;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer}
 .hilen-cut-alert-actions button:focus-visible{outline:3px solid #87c9ab;outline-offset:2px}
+</style>
+<style>
+#modal:has(.hcfg-service-explainer) .modal-card{width:min(660px,94vw)!important;max-width:660px!important}
+.hcfg-service-explainer-logo{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;background:#fff;border:1px solid #eadab9;border-radius:14px}
+.hcfg-service-explainer-logo svg{width:30px;height:30px}
+.hcfg-service-explainer-title{flex:1;min-width:0}
+.hcfg-service-explainer-title p{margin:5px 0 0 18px;font-size:13px;color:#666}
+.hcfg-service-explainer-mode{display:flex;align-items:center;gap:10px;background:#edf7ef;border:1px solid #c9e2d0;border-radius:12px;padding:13px;color:#176344}
+.hcfg-service-explainer-list{padding-left:22px;margin:18px 0;line-height:1.65;font-size:14px}
+.hcfg-service-explainer-list li{padding:4px 0}
+.hcfg-service-explainer-list li::marker{color:#b58a39}
+.hcfg-service-explainer-note,.hcfg-service-explainer-status{border:1px solid #e7d6b8;background:#fffdf8;border-radius:12px;padding:13px 15px;margin-top:12px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.hcfg-service-explainer-note p,.hcfg-service-explainer-status p{margin:5px 0}
+.hcfg-service-explainer footer{justify-content:flex-end}
+@media(max-width:600px){.hcfg-service-explainer-logo{width:40px;height:40px;flex-basis:40px}.hcfg-service-explainer-title p{margin-left:10px}.hcfg-service-explainer-list{font-size:13px}}
 </style>
 </body>
 </html>
