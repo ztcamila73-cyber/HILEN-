@@ -23,7 +23,7 @@
   const activeEncargos=encargos.filter(e=>e?.id&&isoDay(e?.reminderDate)&&!['completed','cancelled'].includes(e?.status)).map(asEncargo);
   const activeObligations=obligaciones.filter(o=>o?.id&&isoDay(o?.dueDate)&&!['paid','completed','cancelled'].includes(o?.status)).map(asObligation);
   if(activeEncargos.length+activeObligations.length>300)throw Error('Demasiados recordatorios para la sincronización actual (máximo 300).');
-  return {ready:true,schema:1,sourceRevision:Number(revision)||0,updatedAt:new Date().toISOString(),encargos:activeEncargos,obligations:activeObligations};
+  return {ready:true,schema:1,sourceRevision:Number(revision)||0,updatedAt:new Date().toISOString(),encargoCount:activeEncargos.length,obligationCount:activeObligations.length,encargos:activeEncargos,obligations:activeObligations};
  }
  window.hilenPublishCalendarFeed=async function(uid,snapshot,revision){
   if(!uid||!snapshot)return false;
@@ -33,9 +33,9 @@
   const result=await ref.transaction(prev=>{
    const old=Number(prev?.sourceRevision)||0;
    if(old>payload.sourceRevision)return;
-   if(old===payload.sourceRevision&&prev?.ready===true&&
-     JSON.stringify(prev.encargos)===JSON.stringify(payload.encargos)&&
-     JSON.stringify(prev.obligations)===JSON.stringify(payload.obligations))return;
+   if(old===payload.sourceRevision&&prev?.ready===true&&prev.encargoCount===payload.encargoCount&&prev.obligationCount===payload.obligationCount&&
+     JSON.stringify(prev.encargos||[])===JSON.stringify(payload.encargos)&&
+     JSON.stringify(prev.obligations||[])===JSON.stringify(payload.obligations))return;
    return payload;
   },undefined,false);
   return !!result?.committed;
