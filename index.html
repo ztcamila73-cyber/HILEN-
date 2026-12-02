@@ -6288,31 +6288,13 @@ body > .hsz-reserve[hidden]{display:none!important}
 body > #app.app:not(.hidden) > .main,body.hilen-side-collapsed > #app.app:not(.hidden) > .main{top:var(--hilen-zoom-dock-height,62px)!important;bottom:0!important;}
 }
 </style><style id="hilen-drive-reference-card">
-#settings.hcfg .drive-reference{background:#f9f7f2!important;border:1px solid #e2d9c7!important;border-radius:16px!important;padding:16px!important;box-shadow:none!important;min-width:0!important;gap:12px!important}
-#settings.hcfg .drive-reference .hcfg-service-head{display:flex!important;align-items:center!important;gap:9px!important;padding:0 0 18px!important;border-bottom:1px solid #e2d9c7!important}
-#settings.hcfg .drive-reference .hcfg-service-head>div{flex:1;min-width:0}
-#settings.hcfg .drive-reference .hcfg-icon{background:none!important;border:0!important;box-shadow:none!important;width:38px!important;height:38px!important;flex:none}
-#settings.hcfg .drive-reference .hcfg-icon svg{width:38px!important;height:38px!important}
-#settings.hcfg .drive-reference h3{color:#172b48!important;font-size:18px!important;margin:0 0 3px!important}
-#settings.hcfg .drive-reference .hcfg-service-head p{color:#67635e!important;font-size:14px!important}
-#settings.hcfg .drive-reference .hcfg-badge[data-kind="ok"]{background:#dcefdc!important;color:#287c42!important}
-#settings.hcfg .drive-reference .hcfg-service-body{padding:0!important;display:grid!important;gap:6px!important;background:none!important;border:0!important}
-#settings.hcfg .drive-reference .hcfg-label{color:#67635e!important;font-size:14px!important}
-#settings.hcfg .drive-reference .hcfg-label svg{color:#b58b38!important}
-#settings.hcfg .drive-reference #hcfgDriveTime{color:#172b48!important;font-size:18px!important;padding-left:28px!important}
-#settings.hcfg .drive-reference .drive-reference-metrics{background:#f2ece1;border-radius:12px;padding:0 12px;margin:9px 0 5px}
-#settings.hcfg .drive-reference .drive-reference-metrics>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 0;border-bottom:1px solid #e0d8c9;font-size:14px;color:#172b48}
+#settings.hcfg .drive-reference .drive-reference-metrics{margin:5px 0;font-size:10px;color:#17213a}
+#settings.hcfg .drive-reference .drive-reference-metrics>div{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #ebdfcb}
 #settings.hcfg .drive-reference .drive-reference-metrics>div:last-child{border:0}
-#settings.hcfg .drive-reference .drive-reference-metrics span{display:flex;align-items:center;gap:9px}
-#settings.hcfg .drive-reference .drive-reference-metrics svg{width:15px;height:15px;color:#ad8738;flex:none}
-#settings.hcfg .drive-reference .drive-reference-metrics b{font-size:15px;color:#171717;text-align:right}
-#settings.hcfg .drive-reference #googleDriveStatus{white-space:pre-line!important;border:0!important;border-radius:8px!important;padding:14px 14px 14px 39px!important;font-size:14px!important;line-height:1.6!important;position:relative!important}
-#settings.hcfg .drive-reference #googleDriveStatus.ok{background:#e5f2e8!important;color:#24764c!important}
-#settings.hcfg .drive-reference #googleDriveStatus.ok:before{content:"";position:absolute;left:14px;top:19px;width:18px;height:18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2324764c' stroke-width='2'%3E%3Cpath d='M12 3l8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM8 12l3 3 5-6'/%3E%3C/svg%3E")}
-#settings.hcfg .drive-reference .hcfg-buttons{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;padding:0!important}
-#settings.hcfg .drive-reference .hcfg-buttons button{border-radius:999px!important;min-height:43px!important;font-size:15px!important;justify-content:center!important;width:100%!important;box-shadow:none!important}
-#settings.hcfg .drive-reference .hcfg-buttons .primary{background:#b88e35!important;color:#fff!important;border:1px solid #b88e35!important}
-#settings.hcfg .drive-reference .hcfg-buttons .secondary{background:transparent!important;color:#9d792f!important;border:1px solid #bea05b!important}
+#settings.hcfg .drive-reference .drive-reference-metrics span{display:flex;align-items:center;gap:5px;min-width:0}
+#settings.hcfg .drive-reference .drive-reference-metrics svg{width:12px;height:12px;color:#b58a39;flex:none}
+#settings.hcfg .drive-reference .drive-reference-metrics b{font-size:10px;text-align:right}
+#settings.hcfg .drive-reference .hcfg-service-body #googleDriveStatus{display:block!important;white-space:pre-line!important;overflow:visible!important;-webkit-line-clamp:unset!important}
 </style>
 </head>
 <body>
@@ -10575,7 +10557,7 @@ async function persistGoogleSheetsConfig(){
   renderGoogleSheetsStatus();if($('settings'))renderSettings()
 }
 function renderGoogleDriveStatus(){
-  const el=$('googleDriveStatus');if(!el)return;const auto=hilenDriveAutoState();if(auto&&!cloudConflict){el.className='google-sheets-status '+(auto.kind==='ok'?'ok':'warn');el.textContent=auto.kind==='ok'?'Respaldo automático activo\nFunciona incluso con HILEN cerrado.':auto.msg;return;}
+  const el=$('googleDriveStatus');if(!el)return;const auto=hilenDriveAutoState();if(auto&&!cloudConflict){el.className='google-sheets-status '+(auto.kind==='ok'?'ok':'warn');el.textContent=auto.kind==='ok'?'Respaldo automático activo. Funciona incluso con HILEN cerrado.':auto.msg;return;}
   if(cloudConflict){el.className='google-sheets-status warn';el.textContent='Firebase tiene diferencias. Pulsa Respaldar ahora para guardar una copia local independiente en Drive sin sobrescribir el respaldo anterior.';return}
   if(!googleDriveConfig.enabled||!googleDriveConfig.folderId){el.className='google-sheets-status warn';el.textContent='Google Drive: todavía no conectado. Al conectarlo, HILEN creará tu carpeta de respaldos automáticamente.';return}
   const last=googleDriveConfig.lastSentAt?new Date(googleDriveConfig.lastSentAt):null;
@@ -12825,6 +12807,17 @@ html body #app.app:not(.hidden)>main.main>section.section.active> :is(.card,.gri
 #customerPurchaseContent:has(.hi-list-head)>.customer-purchase-footer{background:transparent!important;border-top:1px solid #c9b689!important;margin:0 28px!important;padding:20px 0 28px!important;display:flex!important;justify-content:flex-end!important}
 #customerPurchaseContent:has(.hi-list-head)>.customer-purchase-footer button{background:linear-gradient(#fffdf6,#f7eddf)!important;border:1px solid #d5a74c!important;border-radius:15px!important;color:#19131b!important;font:700 24px Georgia,serif!important;padding:13px 40px!important;box-shadow:0 4px 8px #9c681822}
 @media(max-width:620px){#customerPurchaseContent>.hi-list-head{padding:95px 15px 13px!important;gap:10px}#customerPurchaseContent>.hi-list-head::before{height:96px}#customerPurchaseContent .hi-list-head .customer-purchase-header{gap:10px;flex-basis:100%}#customerPurchaseContent .hi-list-head .hi-list-icon{width:46px;height:46px;flex-basis:46px}.hi-list-icon svg{width:28px;height:28px}#customerPurchaseContent .hi-list-head .customer-purchase-header>div{padding-left:10px}#customerPurchaseContent:has(.hi-list-head)>.hilen-invoice-zoom-body{padding:10px 14px!important}#customerPurchaseContent:has(.hi-list-head)>.customer-purchase-footer{margin:0 14px!important;padding:12px 0!important}}
+</style>
+<style id="hilen-service-equal-size">
+#settings.hcfg .hcfg-services{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:1fr!important;align-items:stretch!important}
+#settings.hcfg .hcfg-services>.hcfg-service,#settings.hcfg .hcfg-services>#hilenSettingsCalendarCard{box-sizing:border-box!important;width:100%!important;max-width:none!important;min-width:0!important;height:100%!important;align-self:stretch!important;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important}
+#settings.hcfg #hilenSettingsCalendarCard>.hrs-sync-content{flex:1 1 auto!important;min-width:0!important;display:flex!important;flex-direction:column!important}
+#settings.hcfg #hilenSettingsCalendarCard .hrs-sync-actions{margin-top:auto!important}
+#settings.hcfg .hcfg-services>.hcfg-service .hcfg-buttons{margin-top:auto!important}
+@media(max-width:1200px){#settings.hcfg .hcfg-services{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@container (max-width:1050px){#settings.hcfg .hcfg-services{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){#settings.hcfg .hcfg-services{grid-template-columns:minmax(0,1fr)!important}}
+@container (max-width:650px){#settings.hcfg .hcfg-services{grid-template-columns:minmax(0,1fr)!important}}
 </style>
 </body>
 </html>
