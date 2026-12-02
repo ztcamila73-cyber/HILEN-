@@ -6831,7 +6831,7 @@ body > #app.app:not(.hidden) > .main,body.hilen-side-collapsed > #app.app:not(.h
 <section class="hrs-sync-card hrs-sync-calendar" id="hilenSettingsCalendarCard">
    <span class="hrs-sync-icon hrs-sync-calendar-icon"><img class="hrs-reference-calendar" src="data:image/webp;base64,UklGRv4BAABXRUJQVlA4IPIBAACwDQCdASpGAEYAPwF0slMrJqUipnM8YWAgCWgA0HVe/v4Hm2L52bTmd6OK+5nlh2Y7/fpSx4suhqRNykFO0b8sT0hhklF/i+L8mXArQ8gV4puJzIXAveVKs4lPZEDcwMlHVmVgdPiuqBWdp0mxGyE+iqTspbkAAP72AN4XB6/ODs1YMaaOBujf8mP2C0/UTKeT0MMIhsMQOhQdzQBOW6NRqxf97A3p/DioLibnvZrCcClFf1pNTgkg6vN0MNZiUyocahpDJaWy+mGhQCmYloo3dkKTwCjEJw96YDcJfgw5aFN86HS1Ph1TxXow0c1Q9OvdtYohNSuiOBIHX6Eq1UPfVhvIZ6mUwbQ/7mOArgQrmWeVOkjFRD6rAhZdEOdQWZX3r+PoK9U8L4gvIz8/xTfO5uXqsmI325kCn1pgRuctyYodp3S9Zf4AfHx2OovXvKFhjZ0XZuB4VWOhE+e3awR5pmY/aKWs6SraO1PN5vA8i9enK17gmSW+CJ3lS4iy+N4wRuSsMp6X4hVUR7xLS0RAlloeDpKHOy+nQShqa4l8phz7aJ4TeRO1yyTLMoobYF0XyUnHwlbznW5BfCoV90iG2mNvOeSZ3aSQIiImbgFv5k+ZVY0iO9a2ceZvlBDDwEHhmswdvzlscJnOzxUcNYmgAAA=" alt="Google Calendar" loading="eager"></span><div class="hrs-sync-rule"></div>
    <div class="hrs-sync-content">
-    <div class="hrs-sync-heading"><h2>Google Calendar</h2><span class="hrs-sync-verified" id="hilenSettingsCalendarBadge">Pendiente de conexión</span><button type="button" class="hcfg-info" aria-label="Estados de conexión de Google Calendar" aria-expanded="false" aria-controls="hcfgCalendarInfo" onclick="hcfgToggleInfo(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg></button><div id="hcfgCalendarInfo" class="hcfg-info-pop" hidden><div class="hcfg-info-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg><b>Estados de conexión</b><button type="button" aria-label="Cerrar información" onclick="hcfgCloseInfo()">×</button></div><p><i class="ok"></i><b>Conectado:</b> sincronización funcionando correctamente.</p><p><i class="pending"></i><b>Pendiente:</b> faltan recordatorios por sincronizar o confirmar.</p><p><i class="error"></i><b>Error de conexión:</b> indica qué ocurrió y cómo solucionarlo.</p></div></div>
+    <div class="hrs-sync-heading"><h2>Google Calendar</h2><span class="hrs-sync-verified" id="hilenSettingsCalendarBadge">Pendiente de conexión</span><button type="button" class="hcfg-info" aria-label="Estados de conexión de Google Calendar" aria-expanded="false" aria-controls="hcfgCalendarInfo" onclick="hcfgToggleInfo(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg></button><div id="hcfgCalendarInfo" class="hcfg-info-pop" hidden><div class="hcfg-info-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg><b>Estados de conexión</b><button type="button" aria-label="Cerrar información" onclick="hcfgCloseInfo()">×</button></div><p><i class="ok"></i><b>Conectado:</b> servicio verificado; puede tener cambios pendientes de sincronizar.</p><p><i class="pending"></i><b>Pendiente:</b> la conexión todavía no está confirmada. Los cambios de recordatorios se indican por separado.</p><p><i class="error"></i><b>Error de conexión:</b> indica qué ocurrió y cómo solucionarlo.</p></div></div>
     <p>Sincronización automática de recordatorios</p>
     <div class="hcal-metrics" aria-label="Estado de sincronización">
       <div><span>Última sincronización</span><strong id="hcalLast">Sin confirmar</strong></div><div><span>Última verificación de conexión</span><strong id="hcalChecked">Sin confirmar</strong></div><div><span>Última consulta de HILEN</span><strong id="hcalQueried">Sin confirmar</strong></div>
@@ -6839,7 +6839,7 @@ body > #app.app:not(.hidden) > .main,body.hilen-side-collapsed > #app.app:not(.h
       <div><span>Encargos sincronizados</span><strong id="hcalOrders">—</strong></div>
       <div><span>Obligaciones sincronizadas</span><strong id="hcalObligations">—</strong></div>
     </div>
-    <div class="hcal-service" role="status" aria-live="polite"><strong id="hcalService">Esperando informe de Apps Script</strong><p id="hilenSettingsCalendarStatus">Todavía no se ha recibido un informe verificable.</p></div>
+    <div class="hcal-service" role="status" aria-live="polite"><span class="hcal-sync-label">Estado de sincronización</span><strong id="hcalService" data-sync="pending">Por confirmar</strong><p id="hilenSettingsCalendarStatus">Todavía no se ha recibido un informe verificable.</p></div>
     <div class="hrs-sync-actions">
       <button type="button" class="hrs-sync-outline" id="hilenSettingsCalendarVerify" onclick="hcalVerifyStatus()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 8a7 7 0 0 1 12-2l2 6M4 12l2 6a7 7 0 0 0 12-2"/></svg> <span id="hcalVerifyLabel">Verificar estado de conexión</span></button>
       <button type="button" class="hcfg-popup-link" onclick="hcfgOpenDetails('calendar')"><span aria-hidden="true">ⓘ</span> Detalles de conexión<span aria-hidden="true">›</span></button><div id="hcalVerifyResult" role="status" aria-live="polite" hidden class="hcfg-stored-feedback"></div>
@@ -11393,11 +11393,13 @@ function hcalRenderStatus(){
  set('hcalChecked',formatChecked(attempt));set('hcalQueried',formatChecked(hcalQueriedAt));
  set('hcalFrequency',r?.triggerKnown&&r.triggerInstalled&&Number.isInteger(r.frequencyMinutes)&&r.frequencyMinutes>0?'Cada '+r.frequencyMinutes+' minutos':'Sin confirmar');
  set('hcalOrders',validCount(r?.synchronizedEncargos));set('hcalObligations',validCount(r?.synchronizedObligations));
- set('hcalService',service);set('hilenSettingsCalendarStatus',detail);
- set('hilenSettingsCalendarBadge',state==='ok'?'Conectado':state==='error'?'Error de conexión':'Pendiente');
- set('hrsCalendarState',state==='ok'?'Conectado':state==='error'?'Error':'Pendiente');
- const card=document.getElementById('hilenSettingsCalendarCard');if(card){card.classList.toggle('is-connected',state==='ok');card.dataset.mode=state}
- document.getElementById('hrsCalendarToggle')?.classList.toggle('connected',state==='ok');
+ const connectionState=state==='pending'&&r?.state==='ok'&&!stale&&r.triggerKnown&&r.triggerInstalled&&Number.isFinite(success)&&!hcalReadError&&!hcalFeedError&&hcalUid?'ok':state;
+ const syncLabel=state==='ok'?'Sincronizado':service==='Recordatorios pendientes'?'Cambios pendientes':state==='error'?'Error de sincronización':'Por confirmar';
+ set('hcalService',syncLabel);set('hilenSettingsCalendarStatus',detail);const syncNode=document.getElementById('hcalService');if(syncNode)syncNode.dataset.sync=state;
+ set('hilenSettingsCalendarBadge',connectionState==='ok'?'Conectado':connectionState==='error'?'Error de conexión':'Pendiente');
+ set('hrsCalendarState',connectionState==='ok'?'Conectado':connectionState==='error'?'Error':'Pendiente');
+ const card=document.getElementById('hilenSettingsCalendarCard');if(card){card.classList.toggle('is-connected',connectionState==='ok');card.dataset.mode=connectionState;card.dataset.sync=state}
+ document.getElementById('hrsCalendarToggle')?.classList.toggle('connected',connectionState==='ok');
  const btn=document.getElementById('hilenSettingsCalendarVerify');if(btn){btn.hidden=false;btn.disabled=hcalBusy;btn.setAttribute('aria-busy',String(hcalBusy))}
  set('hcalVerifyLabel',hcalBusy?'Verificando…':'Verificar estado de conexión');
  hcfgRefreshCalendarModal();return state;
@@ -11406,8 +11408,8 @@ function hcfgRefreshCalendarModal(){
  const banner=$('hcfgCalBanner');if(!banner)return;
  const mode=$('hilenSettingsCalendarCard')?.dataset.mode||'pending';banner.dataset.kind=hcalBusy?'pending':mode;
  const service=$('hcalService')?.textContent||'Sin información confirmada';
- $('hcfgCalHeading').textContent='Estado: '+(hcalBusy?'Verificando':mode==='ok'?'Conectado':mode==='error'?'Error':'Pendiente');
- $('hcfgCalSummary').textContent=hcalBusy?'Consultando el informe de sincronización…':service==='Informe no encontrado para esta cuenta'?'No se encontró un informe para esta cuenta.':service+'.';
+ $('hcfgCalHeading').textContent='Estado de conexión: '+(hcalBusy?'Verificando':mode==='ok'?'Conectado':mode==='error'?'Error':'Pendiente');
+ $('hcfgCalSummary').textContent=hcalBusy?'Consultando el informe de sincronización…':'Sincronización: '+service+'.';
  $('hcfgCalDescription').textContent=$('hilenSettingsCalendarStatus')?.textContent||'Sin información confirmada.';
  for(const [to,from] of [['hcfgCalLast','hcalLast'],['hcfgCalChecked','hcalChecked'],['hcfgCalQueried','hcalQueried'],['hcfgCalFrequency','hcalFrequency']])$(to).textContent=$(from)?.textContent||'Sin confirmar';
  $('hcfgCalSymbol').textContent=hcalBusy?'…':mode==='ok'?'✓':mode==='error'?'!':'i';
@@ -12818,6 +12820,13 @@ html body #app.app:not(.hidden)>main.main>section.section.active> :is(.card,.gri
 @container (max-width:1050px){#settings.hcfg .hcfg-services{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){#settings.hcfg .hcfg-services{grid-template-columns:minmax(0,1fr)!important}}
 @container (max-width:650px){#settings.hcfg .hcfg-services{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+<style id="hilen-calendar-separate-status">
+#settings.hcfg #hilenSettingsCalendarCard .hcal-sync-label{display:block;font-size:10px;color:#746d63;margin-bottom:3px}
+#settings.hcfg #hilenSettingsCalendarCard #hcalService[data-sync="pending"]{color:#946019!important;background:#fff0d4!important}
+#settings.hcfg #hilenSettingsCalendarCard #hcalService[data-sync="ok"]{color:#176c39!important;background:#d9f7dd!important}
+#settings.hcfg #hilenSettingsCalendarCard #hcalService[data-sync="error"]{color:#a52b2b!important;background:#ffe4e4!important}
+#settings.hcfg #hilenSettingsCalendarCard #hcalService{display:inline-block!important;padding:4px 8px!important;border-radius:999px!important}
 </style>
 </body>
 </html>
