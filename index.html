@@ -12618,6 +12618,7 @@ html body #app.app:not(.hidden)>main.main>section.section.active> :is(.card,.gri
 <style>
 #customerPurchaseContent .hi-edit-btn{border:1px solid #b58a39;border-radius:10px;background:#fff8e7;color:#735015;padding:9px 14px;font-weight:700;cursor:pointer}
 #customerPurchaseContent .hi-edit-bar:not(:has(button+button)) .hi-edit-btn{background:#77500b;color:#fff;border-color:#b58a39;box-shadow:0 3px 9px #77500b33;font-weight:800}
+#customerPurchaseContent .hi-edit-btn.hi-save-btn{background:#176344;color:#fff;border:1px solid #176344;box-shadow:0 3px 9px #17634433;font-weight:800} #customerPurchaseContent .hi-edit-btn.hi-save-btn:hover{background:#104b33} #customerPurchaseContent .hi-edit-btn.hi-save-btn:focus-visible{outline:3px solid #87c9ab;outline-offset:2px}
 #customerPurchaseContent .hi-edit-bar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:12px 0}
 #customerPurchaseContent .hi-field{width:100%;min-width:0;box-sizing:border-box;border:1px solid #c5a04c;border-radius:7px;background:#fffdf8;color:#20180d;padding:7px;font:inherit}
 #customerPurchaseContent .customer-purchase-info .hi-field{grid-column:2/-1}
@@ -12644,7 +12645,7 @@ html body #app.app:not(.hidden)>main.main>section.section.active> :is(.card,.gri
  const baseline=JSON.stringify(record),body=root(),bar=body.querySelector('.hi-edit-bar'),meta=body.querySelectorAll('.customer-purchase-info > div > b'),summary=body.querySelectorAll('.hilen-statement-detail-split > div'),table=body.querySelector('tbody');
  if(!bar||!table||meta.length<(sale?2:4))return;
  const cid=replace(meta[0],clients(record.clientId)),date=replace(meta[1],field(record.date,'date'));
- const cancel=btn('Cancelar',()=>open(kind,id)),save=btn('Guardar cambios',commit);bar.replaceChildren(cancel,save);
+ const cancel=btn('Cancelar',()=>open(kind,id)),save=btn('Guardar cambios',commit);save.classList.add('hi-save-btn');bar.replaceChildren(cancel,save);
  const moneyField=v=>field(v||0,'number');
  let general,initial,dest,amount,mode,rows=[];
  function summaryField(label,value){const line=[...summary].find(n=>n.querySelector('span:last-of-type')?.textContent.trim()===label);if(line)return replace(line.querySelector('b'),moneyField(value));const e=document.createElement('div');const t=document.createElement('span');t.textContent=label;const f=moneyField(value);e.append(t,f);body.querySelector('.hilen-statement-detail-split').append(e);return f}
