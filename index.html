@@ -6717,6 +6717,7 @@ body > #app.app:not(.hidden) > .main,body.hilen-side-collapsed > #app.app:not(.h
           <div class="hilen-report-actions"><label for="hilenReportYear">Año</label><select id="hilenReportYear" class="input" onchange="hilenReportShowSaved=false;hilenRenderReports()"></select><button type="button" class="primary" onclick="hilenSaveAnnualReport()">Guardar corte anual</button></div>
         </div>
         <div id="hilenReportSavedNote" class="hilen-report-saved-note"></div>
+        <div id="hilenAnnualCutAlert"></div>
         <div id="hilenAnnualReportView"></div>
       </div>
     </section>
@@ -12194,6 +12195,14 @@ function hilenExplainAnnualChart(key){
   $('modal').classList.remove('hidden');
 }
 let hilenReportShowSaved=false;
+function hilenAnnualCutIsStale(stored,current){
+  if(!stored?.snapshot)return false;
+  const comparable=s=>({months:s.months||[],totals:s.totals||{},portfolio:s.portfolio||null});
+  return hilenCloudSignature(comparable(stored.snapshot))!==hilenCloudSignature(comparable(current||hilenAnnualSnapshot(Number(stored.year))));
+}
+function hilenAnnualCutNotice(year){
+  return `<div class="hilen-cut-alert" role="status"><div class="hilen-cut-alert-head"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#b58a39" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v7m0 3v1"/></svg><strong>Corte anual pendiente de actualización</strong></div><p>Se han modificado movimientos o datos del reporte correspondientes al año ${year}. El reporte anual guardado contiene valores anteriores.</p><div class="hilen-cut-alert-actions"><span>Actualizar información del reporte</span><button type="button" onclick="hilenSaveAnnualReport()">Actualizar corte anual</button></div></div>`;
+}
 function hilenRenderReports(){
   const selector=$('hilenReportYear'),area=$('hilenAnnualReportView');if(!selector||!area)return;
   const available=new Set(historyYears().concat((db.annualReports||[]).map(x=>Number(x.year))));
@@ -12203,9 +12212,10 @@ function hilenRenderReports(){
   selector.innerHTML=years.map(y=>`<option value="${y}" ${y===selected?'selected':''}>${y}</option>`).join('');
   const stored=(db.annualReports||[]).find(x=>Number(x.year)===selected);
   const showingStored=!!stored&&hilenReportShowSaved;
-  const snap=showingStored?stored.snapshot:hilenAnnualSnapshot(selected);
+  const liveSnapshot=hilenAnnualSnapshot(selected),snap=showingStored?stored.snapshot:liveSnapshot;
   const note=$('hilenReportSavedNote');
   if(note)note.innerHTML=stored?`<b>${showingStored?'Viendo corte guardado':'Viendo datos actualizados'} de ${selected}.</b> Último corte guardado: ${new Date(stored.savedAt).toLocaleString('es-CO')} <button type="button" onclick="hilenReportShowSaved=!hilenReportShowSaved;hilenRenderReports()">${showingStored?'Ver datos actuales':'Ver corte guardado'}</button>`:`Todavía no hay un corte guardado de ${selected}. Puedes consultarlo aquí o guardar un corte anual cuando quieras.`;
+  const alert=$('hilenAnnualCutAlert');if(alert)alert.innerHTML=hilenAnnualCutIsStale(stored,liveSnapshot)?hilenAnnualCutNotice(selected):'';
   hilenvizRenderedSnapshots.reports=snap;area.innerHTML=hilenAnnualDashboardHTML(snap,'reports');
 }
 function hilenSaveAnnualReport(){
@@ -12680,12 +12690,21 @@ html body #app.app:not(.hidden)>main.main>section.section.active> :is(.card,.gri
  const old=structuredClone(current);Object.assign(current,changes,{date:date.value,clientId:c.id,editedAt:new Date().toISOString()});
  const rollback=()=>{for(const k of Object.keys(current))delete current[k];Object.assign(current,old)};
  try{if(!hilenAfterMutationValid(old.clientId)||(c.id!==old.clientId&&!hilenAfterMutationValid(c.id))){rollback();return}saveDB()}catch(e){rollback();fail('No se pudo guardar: '+e.message);return}
- refreshAfterChange();open(kind,id);showToast(sale?'Factura actualizada':'Abono actualizado','Guardado localmente. Firebase sincronizará los cambios.', 'success')
+ refreshAfterChange();open(kind,id);const changedYears=[...new Set([Number(String(old.date).slice(0,4)),Number(String(current.date).slice(0,4))])];const stale=(db.annualReports||[]).filter(x=>changedYears.includes(Number(x.year))&&hilenAnnualCutIsStale(x)).map(x=>x.year);showToast(sale?'Factura actualizada':'Abono actualizado',stale.length?'Guardado. Corte anual pendiente de actualización: '+stale.join(', ')+'. Revisa Reportes.':'Guardado localmente. Firebase sincronizará los cambios.',stale.length?'warning':'success',stale.length?8500:4600)
  }
  }
  let controller;function resetSignal(){controller?.abort();controller=new AbortController();return controller.signal}
 })();
 </script>
 
+<style>
+.hilen-cut-alert{background:#fffdf8;border:1px solid #e2d5b7;border-radius:16px;padding:18px 20px;margin:12px 0 18px;color:#252018;box-shadow:0 4px 14px #5d43100b}
+.hilen-cut-alert-head{display:flex;align-items:center;gap:12px;font-size:17px}.hilen-cut-alert-head svg{flex-shrink:0}
+.hilen-cut-alert p{font-size:14px;line-height:1.55;margin:12px 0 16px}
+.hilen-cut-alert-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #e8dfce;padding-top:14px}
+.hilen-cut-alert-actions span{font-size:13px;color:#666}
+.hilen-cut-alert-actions button{background:#176344;color:white;border:1px solid #176344;border-radius:10px;padding:11px 16px;font-weight:750;cursor:pointer}
+.hilen-cut-alert-actions button:focus-visible{outline:3px solid #87c9ab;outline-offset:2px}
+</style>
 </body>
 </html>
