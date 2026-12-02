@@ -12614,5 +12614,76 @@ html body #app.app:not(.hidden)>main.main>section.section.active> :is(.card,.gri
 }
 }
 </style>
+
+<style>
+#customerPurchaseContent .hi-edit-btn{border:1px solid #b58a39;border-radius:10px;background:#fff8e7;color:#735015;padding:9px 14px;font-weight:700;cursor:pointer}
+#customerPurchaseContent .hi-edit-bar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:12px 0}
+#customerPurchaseContent .hi-field{width:100%;min-width:0;box-sizing:border-box;border:1px solid #c5a04c;border-radius:7px;background:#fffdf8;color:#20180d;padding:7px;font:inherit}
+#customerPurchaseContent .customer-purchase-info .hi-field{grid-column:2/-1}
+#customerPurchaseContent .hi-editing .table-wrap{overflow-x:auto}
+#customerPurchaseContent .hi-editing td .hi-field{min-width:65px}
+#customerPurchaseContent .hi-editing td:first-child .hi-field{min-width:130px}
+</style>
+<script>
+(function(){
+ const root=()=>$('customerPurchaseContent');
+ const origSale=hilenStatementSaleDetail,origPay=hilenStatementPaymentDetail;
+ const pencil='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 16 12-12 4 4L8 20l-5 1zM14 6l4 4"/></svg> ';
+ function btn(label,fn){const b=document.createElement('button');b.type='button';b.className='hi-edit-btn';b.textContent=label;b.onclick=fn;return b}
+ function field(value,type='text'){const e=document.createElement('input');e.type=type;e.className='hi-field';e.value=value??'';if(type==='number'){e.min='0';e.step='1'}return e}
+ function select(options,value){const e=document.createElement('select');e.className='hi-field';for(const [v,t] of options)e.add(new Option(t,v));e.value=value;return e}
+ function replace(node,e){node.replaceWith(e);return e}
+ function fail(msg){showToast('Revisa los datos',msg,'error')}
+ function clients(cid){return select(db.clients.map(c=>[String(c.id),c.name]),String(cid))}
+ function open(kind,id){(kind==='sale'?origSale:origPay)(id);const record=(kind==='sale'?db.sales:db.payments).find(x=>String(x.id)===String(id));if(!record||!root().querySelector('.hlx-'+(kind==='sale'?'invoice':'payment')))return;
+ const bar=document.createElement('div');bar.className='hi-edit-bar';const b=btn(kind==='sale'?'Editar factura':'Editar abono',()=>edit(kind,id));b.innerHTML=pencil+b.textContent;bar.append(b);root().querySelector('.customer-purchase-header').after(bar)}
+ hilenStatementSaleDetail=id=>open('sale',id);hilenStatementPaymentDetail=id=>open('pay',id);
+ function edit(kind,id){
+ const sale=kind==='sale',list=sale?db.sales:db.payments,record=list.find(x=>String(x.id)===String(id));if(!record)return;
+ const baseline=JSON.stringify(record),body=root(),bar=body.querySelector('.hi-edit-bar'),meta=body.querySelectorAll('.customer-purchase-info > div > b'),summary=body.querySelectorAll('.hilen-statement-detail-split > div'),table=body.querySelector('tbody');
+ if(!bar||!table||meta.length<(sale?2:4))return;
+ const cid=replace(meta[0],clients(record.clientId)),date=replace(meta[1],field(record.date,'date'));
+ const cancel=btn('Cancelar',()=>open(kind,id)),save=btn('Guardar cambios',commit);bar.replaceChildren(cancel,save);
+ const moneyField=v=>field(v||0,'number');
+ let general,initial,dest,amount,mode,rows=[];
+ function summaryField(label,value){const line=[...summary].find(n=>n.querySelector('span:last-of-type')?.textContent.trim()===label);if(line)return replace(line.querySelector('b'),moneyField(value));const e=document.createElement('div');const t=document.createElement('span');t.textContent=label;const f=moneyField(value);e.append(t,f);body.querySelector('.hilen-statement-detail-split').append(e);return f}
+ if(sale){
+ table.replaceChildren();
+ function add(i={name:'',qty:1,price:0,discount:0}){const tr=table.insertRow(),name=field(i.name),qty=moneyField(i.qty),price=moneyField(i.price),discount=moneyField(hilenItemDiscount(i)),subtotal=document.createElement('b');qty.min='1';
+ const row={tr,name,qty,price,discount,subtotal,original:i};rows.push(row);
+ for(const e of [name,qty,price,discount,subtotal])tr.insertCell().append(e);
+ const remove=btn('×',()=>{rows=rows.filter(x=>x!==row);tr.remove();preview()});tr.cells[4].append(remove);preview()}
+ general=summaryField('Descuento general',hilenSaleManualDiscount(record));initial=summaryField('Pago inicial de esta compra',record.initialPaid);dest=select([['cash','Efectivo'],['bank','Nequi']],record.initialDestination||'cash');initial.parentElement.append(dest);
+ const addButton=btn('+ Agregar artículo',()=>add());body.querySelector('.table-wrap').after(addButton);
+ (record.items||[]).forEach(add);if(!rows.length)add();
+ function totals(){const items=rows.map(r=>({...r.original,name:r.name.value.trim(),qty:Number(r.qty.value),price:Number(r.price.value),discount:Number(r.discount.value)}));const gross=items.reduce((n,i)=>n+i.qty*i.price,0),discount=items.reduce((n,i)=>n+i.qty*i.discount,0);return {items,gross,discount,total:gross-discount,net:gross-discount-Number(general.value)}}
+ function preview(){if(!general||!initial)return;const t=totals();rows.forEach((r,i)=>r.subtotal.textContent=money(t.items[i].qty*(t.items[i].price-t.items[i].discount)));const vals=[['Valor de los artículos',t.gross],['Descuento en productos',t.discount],['Valor financiado a crédito',Math.max(0,t.net-Number(initial.value))]];for(const [label,v] of vals){const line=[...summary].find(n=>n.querySelector('span:last-of-type')?.textContent.trim()===label);if(line?.querySelector('b'))line.querySelector('b').textContent=money(v)}}
+ body.addEventListener('input',preview,{signal:resetSignal()});preview();
+ var saleDraft=()=>{const t=totals(),g=Number(general.value),p=Number(initial.value);if(!t.items.length||t.items.some(i=>!i.name||!Number.isSafeInteger(i.qty)||i.qty<=0||!Number.isSafeInteger(i.price)||i.price<=0||!Number.isSafeInteger(i.discount)||i.discount<0||i.discount>i.price)||!Number.isSafeInteger(g)||g<0||t.net<=0||!Number.isSafeInteger(p)||p<0||p>=t.net){fail('Verifica artículos, cantidades, descuentos y pago inicial.');return null}return {items:t.items,total:t.total,manualDiscount:g,initialPaid:p,initialDestination:dest.value}};
+ }else{
+ amount=replace(meta[2],moneyField(record.amount));dest=replace(meta[3],select([['cash','Efectivo'],['bank','Nequi']],record.destination||'cash'));
+ mode=select([['auto','Automática · factura más antigua'],['manual','Manual · distribuir entre facturas']],record.allocationMode==='manual'?'manual':'auto');body.querySelector('.table-wrap').before(mode);
+ const saved=new Map((hilenPaymentLines(record).entries||[]).map(a=>[String(a.invoiceId),a.amount]));
+ function allocation(prefill=false){table.replaceChildren();rows=[];if(mode.value==='auto'){const tr=table.insertRow();const td=tr.insertCell();td.colSpan=3;td.textContent='Se calculará automáticamente al guardar.';return}
+ const ledger=hilenCreditLedger(cid.value,{end:date.value,excludePaymentId:record.id});for(const v of ledger.invoices.filter(v=>v.remaining>0)){const tr=table.insertRow();tr.insertCell().textContent='Factura '+hilenInvoiceCode(v.sale);const f=moneyField(prefill?saved.get(String(v.sale.id))||0:0);tr.insertCell().append(f);tr.insertCell().textContent=money(v.remaining);rows.push({id:String(v.sale.id),f})}}
+ cid.onchange=date.onchange=()=>allocation(false);mode.onchange=()=>allocation(cid.value===String(record.clientId));allocation(true);
+ }
+ function commit(){
+ const current=(sale?db.sales:db.payments).find(x=>String(x.id)===String(id));if(!current||JSON.stringify(current)!==baseline){fail('El registro cambió en otro dispositivo. Cancela y vuelve a abrirlo.');return}
+ if(cloudConflict){fail('Resuelve primero el conflicto de sincronización.');return}
+ const c=db.clients.find(x=>String(x.id)===cid.value);if(!c||!date.value){fail('Selecciona cliente y fecha.');return}
+ let changes;
+ if(sale){changes=saleDraft();if(!changes)return;Object.assign(changes,{clientName:c.name,clientPhone:c.phone||'',clientGender:c.gender||''})}
+ else{const a=Number(amount.value);if(!Number.isSafeInteger(a)||a<=0||rows.some(r=>!Number.isSafeInteger(Number(r.f.value))||Number(r.f.value)<0)){fail('Verifica el valor y la distribución.');return}const dist={allocationMode:mode.value,allocations:mode.value==='manual'?rows.map(r=>({invoiceId:r.id,amount:Number(r.f.value)})).filter(r=>r.amount>0):[]};if(!hilenCheckDistribution(c.id,a,date.value,dist,current.id))return;changes={amount:a,destination:dest.value,...dist}}
+ const old=structuredClone(current);Object.assign(current,changes,{date:date.value,clientId:c.id,editedAt:new Date().toISOString()});
+ const rollback=()=>{for(const k of Object.keys(current))delete current[k];Object.assign(current,old)};
+ try{if(!hilenAfterMutationValid(old.clientId)||(c.id!==old.clientId&&!hilenAfterMutationValid(c.id))){rollback();return}saveDB()}catch(e){rollback();fail('No se pudo guardar: '+e.message);return}
+ refreshAfterChange();open(kind,id);showToast(sale?'Factura actualizada':'Abono actualizado','Guardado localmente. Firebase sincronizará los cambios.', 'success')
+ }
+ }
+ let controller;function resetSignal(){controller?.abort();controller=new AbortController();return controller.signal}
+})();
+</script>
+
 </body>
 </html>
