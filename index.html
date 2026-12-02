@@ -6825,7 +6825,7 @@ body > #app.app:not(.hidden) > .main,body.hilen-side-collapsed > #app.app:not(.h
     <div class="hrs-sync-heading"><h2>Google Calendar</h2><span class="hrs-sync-verified" id="hilenSettingsCalendarBadge">Pendiente de conexión</span><button type="button" class="hcfg-info" aria-label="Estados de conexión de Google Calendar" aria-expanded="false" aria-controls="hcfgCalendarInfo" onclick="hcfgToggleInfo(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg></button><div id="hcfgCalendarInfo" class="hcfg-info-pop" hidden><div class="hcfg-info-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></svg><b>Estados de conexión</b><button type="button" aria-label="Cerrar información" onclick="hcfgCloseInfo()">×</button></div><p><i class="ok"></i><b>Conectado:</b> sincronización funcionando correctamente.</p><p><i class="pending"></i><b>Pendiente:</b> faltan recordatorios por sincronizar o confirmar.</p><p><i class="error"></i><b>Error de conexión:</b> indica qué ocurrió y cómo solucionarlo.</p></div></div>
     <p>Sincronización automática de recordatorios</p>
     <div class="hcal-metrics" aria-label="Estado de sincronización">
-      <div><span>Última sincronización</span><strong id="hcalLast">Sin confirmar</strong></div>
+      <div><span>Última sincronización</span><strong id="hcalLast">Sin confirmar</strong></div><div><span>Última verificación de conexión</span><strong id="hcalChecked">Sin confirmar</strong></div><div><span>Última consulta de HILEN</span><strong id="hcalQueried">Sin confirmar</strong></div>
       <div><span>Frecuencia automática</span><strong id="hcalFrequency">Sin confirmar</strong></div>
       <div><span>Encargos sincronizados</span><strong id="hcalOrders">—</strong></div>
       <div><span>Obligaciones sincronizadas</span><strong id="hcalObligations">—</strong></div>
@@ -8220,7 +8220,7 @@ function hcfgPopup(title,body,actions=''){
 function hcfgOpenDetails(type){
  const read=id=>esc($(id)?.textContent?.trim()||'Sin información confirmada.');
  if(type==='calendar'){
- $('modalContent').innerHTML='<div class="hcfg-cal-dialog hcfg-cal-exact" role="dialog" aria-modal="true" aria-labelledby="hcfgCalTitle"><header><span class="hcfg-cal-title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg></span><div class="hcfg-cal-title-copy"><h2 id="hcfgCalTitle">Detalles de conexión · Google Calendar</h2><p>Estado de la sincronización y configuración del calendario.</p></div><button class="hcfg-cal-close" type="button" aria-label="Cerrar" onclick="closeModal()">×</button></header><div id="hcfgCalBanner" class="hcfg-cal-banner" data-kind="pending"><span id="hcfgCalSymbol" class="hcfg-cal-symbol">i</span><strong id="hcfgCalHeading">Estado: Pendiente</strong><p id="hcfgCalSummary"></p></div><div class="hcfg-cal-metrics"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h.01M16 14h.01M8 18h.01"/></svg><small>Última sincronización</small><b id="hcfgCalLast"></b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M5 9a8 8 0 0 1 14-3l2 4M3 14l2 4a8 8 0 0 0 14-3"/></svg><small>Frecuencia</small><b id="hcfgCalFrequency"></b></div></div><div class="hcfg-cal-detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19h12a4 4 0 0 0 1-8 7 7 0 0 0-13-1 4.5 4.5 0 0 0 0 9zM9 15h6"/></svg><div><p id="hcfgCalDescription" role="status" aria-live="polite"></p><p id="hcfgCalendarModalResult" hidden></p></div></div><footer><button id="hcfgCalVerify" type="button" class="primary" onclick="hcalVerifyStatus()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M5 9a8 8 0 0 1 14-3l2 4M3 14l2 4a8 8 0 0 0 14-3"/></svg><span>Verificar ahora</span></button></footer></div>';
+ $('modalContent').innerHTML='<div class="hcfg-cal-dialog hcfg-cal-exact" role="dialog" aria-modal="true" aria-labelledby="hcfgCalTitle"><header><span class="hcfg-cal-title-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg></span><div class="hcfg-cal-title-copy"><h2 id="hcfgCalTitle">Detalles de conexión · Google Calendar</h2><p>Estado de la sincronización y configuración del calendario.</p></div><button class="hcfg-cal-close" type="button" aria-label="Cerrar" onclick="closeModal()">×</button></header><div id="hcfgCalBanner" class="hcfg-cal-banner" data-kind="pending"><span id="hcfgCalSymbol" class="hcfg-cal-symbol">i</span><strong id="hcfgCalHeading">Estado: Pendiente</strong><p id="hcfgCalSummary"></p></div><div class="hcfg-cal-metrics"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h.01M16 14h.01M8 18h.01"/></svg><small>Última sincronización</small><b id="hcfgCalLast"></b></div><div><small>Última verificación de conexión</small><b id="hcfgCalChecked"></b></div><div><small>Última consulta de HILEN</small><b id="hcfgCalQueried"></b></div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M5 9a8 8 0 0 1 14-3l2 4M3 14l2 4a8 8 0 0 0 14-3"/></svg><small>Frecuencia</small><b id="hcfgCalFrequency"></b></div></div><div class="hcfg-cal-detail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19h12a4 4 0 0 0 1-8 7 7 0 0 0-13-1 4.5 4.5 0 0 0 0 9zM9 15h6"/></svg><div><p id="hcfgCalDescription" role="status" aria-live="polite"></p><p id="hcfgCalendarModalResult" hidden></p></div></div><footer><button id="hcfgCalVerify" type="button" class="primary" onclick="hcalVerifyStatus()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M5 9a8 8 0 0 1 14-3l2 4M3 14l2 4a8 8 0 0 0 14-3"/></svg><span>Verificar ahora</span></button></footer></div>';
  $('modal').classList.remove('hidden');hcfgRefreshCalendarModal();return
  }
  if(type==='protection'){hcfgPopup('Detalles de protección','<p>'+read('hilenSaveGuideStatus')+'</p><div class="hcfg-popup-protection">'+($('hilenBackupProgress')?.innerHTML||'')+'</div>');return}
@@ -11322,10 +11322,11 @@ function hilenCalendarOnForeground(){
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)hilenCalendarOnForeground()});
 window.addEventListener('focus',hilenCalendarOnForeground);
+let hcalQueriedAt=0;
 let hcalUid='',hcalReport=null,hcalReadError='',hcalStatusRef=null,hcalFeedRef=null,hcalFeedRevision=null,hcalFeedError=false,hcalBusy=false,hcalEpoch=0,hcalStatusReceived=false;
 function hcalStopStatus(){
  hcalEpoch++;hcalStatusRef?.off();hcalFeedRef?.off();hcalStatusRef=null;hcalFeedRef=null;
- hcalUid='';hcalReport=null;hcalReadError='';hcalFeedRevision=null;hcalFeedError=false;hcalBusy=false;hcalStatusReceived=false;
+ hcalUid='';hcalQueriedAt=0;hcalReport=null;hcalReadError='';hcalFeedRevision=null;hcalFeedError=false;hcalBusy=false;hcalStatusReceived=false;
  const feedback=document.getElementById('hcalVerifyResult');if(feedback){feedback.hidden=true;feedback.textContent=''}
 }
 function hcalStartStatus(){
@@ -11359,6 +11360,8 @@ function hcalRenderStatus(){
   else if(Number.isFinite(success)&&validCount(r.synchronizedEncargos)!=='—'&&validCount(r.synchronizedObligations)!=='—'){state='ok';service='Servicio funcionando correctamente';detail='Última ejecución confirmada, sin errores de sincronización reportados.'}
  }
  set('hcalLast',Number.isFinite(success)?new Intl.DateTimeFormat('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZone:'America/Bogota'}).format(new Date(success)):'Sin confirmar');
+ const formatChecked=t=>Number.isFinite(t)&&t>0?new Intl.DateTimeFormat('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',second:'2-digit',timeZone:'America/Bogota'}).format(new Date(t)):'Sin confirmar';
+ set('hcalChecked',formatChecked(attempt));set('hcalQueried',formatChecked(hcalQueriedAt));
  set('hcalFrequency',r?.triggerKnown&&r.triggerInstalled&&Number.isInteger(r.frequencyMinutes)&&r.frequencyMinutes>0?'Cada '+r.frequencyMinutes+' minutos':'Sin confirmar');
  set('hcalOrders',validCount(r?.synchronizedEncargos));set('hcalObligations',validCount(r?.synchronizedObligations));
  set('hcalService',service);set('hilenSettingsCalendarStatus',detail);
@@ -11377,7 +11380,7 @@ function hcfgRefreshCalendarModal(){
  $('hcfgCalHeading').textContent='Estado: '+(hcalBusy?'Verificando':mode==='ok'?'Conectado':mode==='error'?'Error':'Pendiente');
  $('hcfgCalSummary').textContent=hcalBusy?'Consultando el informe de sincronización…':service==='Informe no encontrado para esta cuenta'?'No se encontró un informe para esta cuenta.':service+'.';
  $('hcfgCalDescription').textContent=$('hilenSettingsCalendarStatus')?.textContent||'Sin información confirmada.';
- for(const [to,from] of [['hcfgCalLast','hcalLast'],['hcfgCalFrequency','hcalFrequency']])$(to).textContent=$(from)?.textContent||'Sin confirmar';
+ for(const [to,from] of [['hcfgCalLast','hcalLast'],['hcfgCalChecked','hcalChecked'],['hcfgCalQueried','hcalQueried'],['hcfgCalFrequency','hcalFrequency']])$(to).textContent=$(from)?.textContent||'Sin confirmar';
  $('hcfgCalSymbol').textContent=hcalBusy?'…':mode==='ok'?'✓':mode==='error'?'!':'i';
  const btn=$('hcfgCalVerify');btn.disabled=hcalBusy;btn.querySelector('span').textContent=hcalBusy?'Verificando…':'Verificar ahora';
 }
@@ -11411,7 +11414,7 @@ async function hcalVerifyStatus(quiet=false){
   };
   const [status,revision]=await Promise.race([read(),timeout]);
   if(epoch!==hcalEpoch||cloudAuth.currentUser?.uid!==uid)return;
-  hcalReport=status;hcalStatusReceived=true;hcalReadError='';hcalFeedError=false;
+  hcalQueriedAt=Date.now();hcalReport=status;hcalStatusReceived=true;hcalReadError='';hcalFeedError=false;
   const value=revision===null?null:{ready:true,sourceRevision:revision};hcalFeedRevision=value?.ready===true&&Number.isFinite(Number(value.sourceRevision))?Number(value.sourceRevision):null;
   const state=hcalRenderStatus(),detail=document.getElementById('hilenSettingsCalendarStatus')?.textContent||'';
   const checked=new Intl.DateTimeFormat('es-CO',{hour:'numeric',minute:'2-digit',second:'2-digit',timeZone:'America/Bogota'}).format(new Date());
@@ -11424,7 +11427,7 @@ async function hcalVerifyStatus(quiet=false){
   hcalVerifyFeedback('error',hcalReadError);if(!quiet)showToast('No se pudo verificar',hcalReadError,'error');
  }finally{if(timer!==null)clearTimeout(timer);if(epoch===hcalEpoch){hcalBusy=false;hcalRenderStatus()}}
 }
-setInterval(()=>{if(hcalUid)hcalRenderStatus();if(document.getElementById('settings')?.classList.contains('active')&&!hcalBusy)hcalVerifyStatus(true)},60000);
+setInterval(()=>{if(hcalUid)hcalRenderStatus();if(hcalUid&&!document.hidden&&!hcalBusy)hcalVerifyStatus(true)},60000);
 function hilenRefreshReminderSetupStates(){
  const notify='Notification' in window&&Notification.permission==='granted';
  const denied='Notification' in window&&Notification.permission==='denied';
@@ -11435,6 +11438,7 @@ function hilenRefreshReminderSetupStates(){
  const nCard=document.getElementById('hilenSettingsNotificationCard');if(nCard)nCard.classList.toggle('is-active',notify);
  document.getElementById('hrsNotificationsToggle')?.classList.toggle('connected',notify);
  hcalStartStatus();hcalRenderStatus();
+ if(hcalUid&&!hcalBusy&&!hcalQueriedAt)void hcalVerifyStatus(true);
 }
 async function hilenManageReminderNotifications(){
  if(!('Notification' in window)){showToast('Notificaciones no disponibles','Este navegador no admite avisos. HILEN seguirá mostrando recordatorios dentro de la aplicación.','info');return}
